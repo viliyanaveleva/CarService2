@@ -1,4 +1,5 @@
-﻿using CarService2.BL.Interfaces;
+﻿using AutoMapper;
+using CarService2.BL.Interfaces;
 using CarService2.DL.Interfaces;
 using CarService2.Models.Entities;
 using CarService2.Models.Entities.Requests;
@@ -9,49 +10,34 @@ namespace CarService2.BL.Services
     internal class CustomerService : ICustomerService
     {
         private readonly ICustomerStaticRepository _customerRepository;
+        private readonly IMapper _mapper;
 
-        public CustomerService(ICustomerStaticRepository customerRepository)
+        public CustomerService(
+            ICustomerStaticRepository customerRepository,
+            IMapper mapper)
         {
             _customerRepository = customerRepository;
+            _mapper = mapper;
         }
 
         public List<GetCustomerByIdResponse> GetAllCustomers()
         {
-            var customers =
-                _customerRepository.GetAllCustomers();
-
-            var result = customers
-                .Select(c => new GetCustomerByIdResponse()
-                {
-                    Email = c.Email,
-                    Id = c.Id,
-                    Name = c.Name
-                });
-
-            return result.ToList();
+            var customers = _customerRepository.GetAllCustomers();
+            return _mapper.Map<List<GetCustomerByIdResponse>>(customers);
         }
 
         public GetCustomerByIdResponse? GetCustomerById(int id)
         {
             var customer = _customerRepository.GetCustomerbyID(id);
-
             if (customer == null) return null;
 
-            return new GetCustomerByIdResponse()
-            {
-                Email = customer.Email,
-                Id = customer.Id,
-                Name = customer.Name
-            };
+            return _mapper.Map<GetCustomerByIdResponse>(customer);
         }
 
         public void AddCustomer(AddCustomerRequest request)
         {
-            _customerRepository.AddCustomer(new Customer()
-            {
-                Email = request.Email,
-                Name = request.Name
-            });
+            var customer = _mapper.Map<Customer>(request);
+            _customerRepository.AddCustomer(customer);
         }
 
         public void DeleteCustomer(int id)

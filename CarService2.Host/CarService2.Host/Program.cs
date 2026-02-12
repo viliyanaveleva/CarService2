@@ -1,6 +1,10 @@
 using CarService2.BL;
 using CarService2.DL;
 using Microsoft.OpenApi.Models;
+using Serilog;
+using AutoMapper;
+using FluentValidation.AspNetCore;
+using FluentValidation;
 
 namespace CarService2.Host
 {
@@ -9,6 +13,11 @@ namespace CarService2.Host
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
+            Log.Logger = new LoggerConfiguration()
+    .WriteTo.Console()
+    .CreateLogger();
+
+            builder.Host.UseSerilog();
 
             // Add services to the container.
             builder.Services
@@ -16,6 +25,12 @@ namespace CarService2.Host
                 .AddBusinessLayerServices();
 
             builder.Services.AddControllers();
+
+            builder.Services.AddFluentValidationAutoValidation();
+            builder.Services.AddValidatorsFromAssemblyContaining<Program>();
+
+            builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
+            builder.Services.AddHealthChecks();
 
             builder.Services.AddSwaggerGen(options =>
             {
@@ -31,6 +46,7 @@ namespace CarService2.Host
 
 
             app.MapControllers();
+            app.MapHealthChecks("/health");
 
             app.UseSwaggerUI(options =>
             {
