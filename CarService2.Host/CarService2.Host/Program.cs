@@ -2,9 +2,10 @@ using CarService2.BL;
 using CarService2.DL;
 using Microsoft.OpenApi.Models;
 using Serilog;
-using AutoMapper;
 using FluentValidation.AspNetCore;
 using FluentValidation;
+using System;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace CarService2.Host
 {
@@ -29,7 +30,23 @@ namespace CarService2.Host
             builder.Services.AddFluentValidationAutoValidation();
             builder.Services.AddValidatorsFromAssemblyContaining<Program>();
 
-            builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
+            builder.Services.AddSingleton<AutoMapper.IConfigurationProvider>(sp =>
+            {
+                var expr = new AutoMapper.MapperConfigurationExpression();
+                expr.AddProfile(new CarService2.Host.CustomerMappingProfile());
+
+                // тук се създава конфигурацията от expression (това е конструкторът с 2 аргумента)
+                return new AutoMapper.MapperConfiguration(expr, new Microsoft.Extensions.Logging.Abstractions.NullLoggerFactory());
+            });
+
+            builder.Services.AddSingleton<AutoMapper.IMapper>(sp =>
+            {
+                var config = sp.GetRequiredService<AutoMapper.IConfigurationProvider>();
+                return new AutoMapper.Mapper(config, sp.GetService);
+            });
+
+
+
             builder.Services.AddHealthChecks();
 
             builder.Services.AddSwaggerGen(options =>
@@ -50,7 +67,8 @@ namespace CarService2.Host
 
             app.UseSwaggerUI(options =>
             {
-                options.SwaggerEndpoint("v1/swagger.json", "Car Service 2 V1");
+                options.SwaggerEndpoint("/swagger/v1/swagger.json", "Car Service 2 V1");
+
             });
 
             app.UseSwagger();

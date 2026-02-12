@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.12.35527.113 d17.12
+VisualStudioVersion = 17.12.35527.113
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CarService2.Host", "CarService2.Host\CarService2.Host.csproj", "{6F3C6E3E-EFA0-4DEE-8A6E-FBFAC99B3CC2}"
 EndProject
@@ -10,6 +10,8 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CarService2.DL", "CarService2.DL\CarService2.DL.csproj", "{8A398BD4-BC46-4F9B-9547-A2B3BF86385D}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CarService2.Models", "CarService2.Models\CarService2.Models.csproj", "{4C260863-CECD-43D5-8F5C-8800362FE245}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CarService2.Tests", "CarService2.Tests\CarService2.Tests.csproj", "{AF15BE2D-FD7D-4A30-9682-88CCDABAD7B4}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -33,8 +35,15 @@ Global
 		{4C260863-CECD-43D5-8F5C-8800362FE245}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{4C260863-CECD-43D5-8F5C-8800362FE245}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{4C260863-CECD-43D5-8F5C-8800362FE245}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AF15BE2D-FD7D-4A30-9682-88CCDABAD7B4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AF15BE2D-FD7D-4A30-9682-88CCDABAD7B4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AF15BE2D-FD7D-4A30-9682-88CCDABAD7B4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AF15BE2D-FD7D-4A30-9682-88CCDABAD7B4}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {79412028-2165-4D52-84DB-53386307E3C7}
 	EndGlobalSection
 EndGlobal

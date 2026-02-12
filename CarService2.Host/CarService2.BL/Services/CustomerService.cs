@@ -7,7 +7,7 @@ using CarService2.Models.Entities.Responces;
 
 namespace CarService2.BL.Services
 {
-    internal class CustomerService : ICustomerService
+    public class CustomerService : ICustomerService
     {
         private readonly ICustomerStaticRepository _customerRepository;
         private readonly IMapper _mapper;
@@ -36,9 +36,13 @@ namespace CarService2.BL.Services
 
         public void AddCustomer(AddCustomerRequest request)
         {
+            if (request == null) throw new ArgumentNullException(nameof(request));
+            if (string.IsNullOrWhiteSpace(request.Email)) throw new ArgumentException("Email is required");
+
             var customer = _mapper.Map<Customer>(request);
             _customerRepository.AddCustomer(customer);
         }
+
 
         public void DeleteCustomer(int id)
         {
